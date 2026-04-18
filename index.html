@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MM Socials – Cannabis Social Club | Grassy Park</title>
+  <meta name="description" content="MM Socials – Cape Town's finest cannabis social club in Grassy Park. Premium bud, edibles, concentrates, glassware and a legendary chill lounge." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & ROOT ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:   #f5f0e8;
+      --sage:    #7a9e7e;
+      --forest:  #1f3b2c;
+      --earth:   #3d2b1f;
+      --gold:    #c8a84b;
+      --smoke:   #a0a89a;
+      --white:   #fefefe;
+      --dark:    #111510;
+      --accent:  #e8c547;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-italic:  'Playfair Display', serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: default;
+    }
+    img { display: block; width: 100%; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── NOISE OVERLAY ──────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2rem;
+      background: rgba(17, 21, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200, 168, 75, 0.2);
+      transition: padding 0.3s;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .nav-logo .leaf { font-size: 1.6rem; }
+    .nav-logo span {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex; gap: 2rem;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--smoke);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* hamburger */
+    .burger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .burger span {
+      width: 26px; height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(17, 21, 16, 0.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      letter-spacing: 4px;
+      color: var(--cream);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-size: 2rem; cursor: pointer; color: var(--smoke);
+    }
+
+    /* ── HERO ───────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 110%, rgba(31, 59, 44, 0.9) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(122, 158, 126, 0.15) 0%, transparent 60%),
+        var(--dark);
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 15vw, 11rem);
+      line-height: 0.9;
+      letter-spacing: 6px;
+      color: var(--cream);
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+    .hero h1 em {
+      font-family: var(--font-italic);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: var(--sage);
+      display: block;
+      letter-spacing: 2px;
+      line-height: 1.3;
+    }
+    .hero-sub {
+      margin-top: 1.5rem;
+      color: var(--smoke);
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      letter-spacing: 1px;
+      max-width: 420px;
+      line-height: 1.7;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 168, 75, 0.35);
+    }
+    .btn-ghost {
+      border: 1px solid rgba(200,168,75,0.4);
+      color: var(--cream);
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* floating leaves */
+    .hero-deco {
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.04;
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite;
+    }
+    .hero-deco:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; font-size: 7rem; }
+    .hero-deco:nth-child(2) { top: 70%; right: 6%; animation-delay: -4s; font-size: 4rem; }
+    .hero-deco:nth-child(3) { top: 30%; right: 12%; animation-delay: -8s; font-size: 9rem; }
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%       { transform: translateY(-20px) rotate(8deg); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* scroll hint */
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--smoke); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      animation: fadeUp 1s 0.6s ease both;
+    }
+    .scroll-hint .arrow {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--smoke), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50%       { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ── SECTION BASICS ─────────────────────────────── */
+    section { padding: 6rem 2rem; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: 3px;
+      color: var(--cream);
+    }
+    .section-title em {
+      font-family: var(--font-italic);
+      color: var(--sage);
+      font-size: 0.6em;
+      display: block;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 1.5rem 0;
+    }
+
+    /* ── ABOUT ──────────────────────────────────────── */
+    .about {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+    .about::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 100% 0%, rgba(122,158,126,0.12) 0%, transparent 60%);
+    }
+    .about-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center;
+      position: relative;
+    }
+    .about-text p {
+      color: rgba(245, 240, 232, 0.75);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+    .about-text p strong { color: var(--accent); }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,168,75,0.15);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .stat-card:hover {
+      border-color: rgba(200,168,75,0.5);
+      transform: translateY(-4px);
+    }
+    .stat-card .num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .stat-card .lbl {
+      font-size: 0.78rem;
+      color: var(--smoke);
+      letter-spacing: 1px;
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    /* ── MENU ───────────────────────────────────────── */
+    .menu-section {
+      background: var(--dark);
+      max-width: 100%;
+    }
+    .menu-header {
+      max-width: 1100px; margin: 0 auto 3.5rem;
+    }
+    .menu-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .menu-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(122,158,126,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200,168,75,0.4);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+    .menu-card-img {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .menu-card-img .emoji-bg {
+      font-size: 6rem;
+      filter: drop-shadow(0 4px 20px rgba(0,0,0,0.6));
+      transition: transform 0.4s;
+    }
+    .menu-card:hover .emoji-bg { transform: scale(1.12) rotate(4deg); }
+    .menu-card-img .tag {
+      position: absolute; top: 0.8rem; right: 0.8rem;
+      background: var(--forest);
+      border: 1px solid var(--sage);
+      color: var(--sage);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+    }
+    .menu-card-body { padding: 1.3rem; }
+    .menu-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+    .menu-card-body p {
+      font-size: 0.82rem;
+      color: var(--smoke);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .price-row {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .price {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .price span { font-size: 0.8rem; color: var(--smoke); font-family: var(--font-body); letter-spacing: 0; }
+    .badge-fire { font-size: 1rem; }
+
+    /* gradient bg per card */
+    .bg-bud    { background: linear-gradient(135deg, #1a2e1e 0%, #0d1a10 100%); }
+    .bg-dab    { background: linear-gradient(135deg, #1e1a2e 0%, #0e0a1a 100%); }
+    .bg-gummy  { background: linear-gradient(135deg, #2e1a1a 0%, #1a0d0d 100%); }
+    .bg-glass  { background: linear-gradient(135deg, #1a2828 0%, #0d1818 100%); }
+    .bg-pre    { background: linear-gradient(135deg, #2a2010 0%, #181008 100%); }
+    .bg-hash   { background: linear-gradient(135deg, #201828 0%, #100d18 100%); }
+
+    /* ── CHILL LOUNGE ───────────────────────────────── */
+    .chill {
+      background: linear-gradient(to bottom, var(--dark), var(--forest));
+      position: relative;
+      overflow: hidden;
+    }
+    .chill::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 30% 50%, rgba(122,158,126,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .chill-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .chill-visual {
+      position: relative;
+    }
+    .bong-display {
+      background: rgba(122,158,126,0.06);
+      border: 1px solid rgba(122,158,126,0.2);
+      border-radius: 16px;
+      padding: 3rem;
+      text-align: center;
+      font-size: 8rem;
+      filter: drop-shadow(0 0 30px rgba(122,158,126,0.2));
+      animation: floatBong 5s ease-in-out infinite;
+    }
+    @keyframes floatBong {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+    .chill-features {
+      display: flex; flex-direction: column; gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .chill-feature {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(122,158,126,0.12);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      transition: border-color 0.3s;
+    }
+    .chill-feature:hover { border-color: rgba(122,158,126,0.4); }
+    .chill-feature .icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+    .chill-feature h4 {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+    .chill-feature p {
+      font-size: 0.8rem;
+      color: var(--smoke);
+      line-height: 1.5;
+    }
+
+    /* ── GLASSWARE ──────────────────────────────────── */
+    .glass-section {
+      background: var(--earth);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .glass-section .section-title { color: var(--cream); }
+    .glass-row {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 2rem; margin-top: 3rem;
+      max-width: 900px; margin-inline: auto; margin-top: 3rem;
+    }
+    .glass-item {
+      flex: 1 1 160px;
+      max-width: 200px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,168,75,0.15);
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .glass-item:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200,168,75,0.5);
+    }
+    .glass-item .icon { font-size: 3rem; margin-bottom: 0.8rem; }
+    .glass-item h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--cream);
+    }
+
+    /* ── LOCATION ───────────────────────────────────── */
+    .location {
+      background: var(--dark);
+      padding: 6rem 2rem;
+    }
+    .location-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .location-card {
+      background: var(--forest);
+      border: 1px solid rgba(122,158,126,0.2);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+    .location-card .map-placeholder {
+      background: rgba(122,158,126,0.08);
+      border: 1px dashed rgba(122,158,126,0.3);
+      border-radius: 8px;
+      height: 180px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.5rem;
+      color: var(--sage);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+    .location-card .map-placeholder span { font-family: var(--font-body); font-size: 0.75rem; }
+    .info-list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .info-list li {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.8);
+      line-height: 1.5;
+    }
+    .info-list li .ico { flex-shrink: 0; font-size: 1.1rem; }
+    .hours-grid {
+      display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 2rem;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+    .hours-grid .day { color: var(--smoke); }
+    .hours-grid .time { color: var(--cream); font-weight: 500; }
+
+    /* ── AGE GATE ───────────────────────────────────── */
+    #age-gate {
+      position: fixed; inset: 0;
+      background: var(--dark);
+      z-index: 9998;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+    }
+    #age-gate .leaf-big { font-size: 5rem; margin-bottom: 1.5rem; }
+    #age-gate h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      letter-spacing: 4px;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    #age-gate p {
+      color: var(--smoke); font-size: 0.9rem; max-width: 380px;
+      line-height: 1.6; margin-bottom: 2rem;
+    }
+    #age-gate .gate-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    #age-gate .note {
+      font-size: 0.7rem; color: rgba(160,168,154,0.5);
+      margin-top: 1.5rem; max-width: 320px;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--earth);
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(200,168,75,0.15);
+    }
+    footer .foot-logo {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 4px;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    footer p {
+      color: var(--smoke);
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+    footer .social-row {
+      display: flex; justify-content: center; gap: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    footer .social-row a {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(200,168,75,0.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    footer .social-row a:hover {
+      border-color: var(--gold);
+      background: rgba(200,168,75,0.1);
+    }
+    footer .legal {
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      color: rgba(160,168,154,0.4);
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .burger    { display: flex; }
+      .about-inner,
+      .chill-inner,
+      .location-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .hero h1 { letter-spacing: 3px; }
+      section { padding: 4rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── AGE GATE ─────────────────────────────────── -->
+<div id="age-gate">
+  <div class="leaf-big">🌿</div>
+  <h2>ARE YOU 18+?</h2>
+  <p>MM Socials is an adult cannabis social club. You must be 18 years or older to enter this site.</p>
+  <div class="gate-btns">
+    <button class="btn btn-primary" onclick="enterSite()">Yes, I'm 18+</button>
+    <button class="btn btn-ghost" onclick="window.location.href='https://google.com'">No, take me back</button>
+  </div>
+  <p class="note">By entering you confirm you are of legal age and comply with local cannabis regulations in your area.</p>
+</div>
+
+<!-- ── NAV ──────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">
+    <span class="leaf">🌿</span>
+    <span>MM SOCIALS</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#chill">Chill Lounge</a></li>
+    <li><a href="#glassware">Glassware</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <div class="burger" onclick="openMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" onclick="closeMenu()">✕</span>
+  <a href="#about"     onclick="closeMenu()">About</a>
+  <a href="#menu"      onclick="closeMenu()">Menu</a>
+  <a href="#chill"     onclick="closeMenu()">Chill Lounge</a>
+  <a href="#glassware" onclick="closeMenu()">Glassware</a>
+  <a href="#location"  onclick="closeMenu()">Find Us</a>
+</div>
+
+<!-- ── HERO ─────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-deco">🍃</div>
+  <div class="hero-deco">🌿</div>
+  <div class="hero-deco">🍃</div>
+
+  <div class="hero-badge">Grassy Park · Cape Town · Est. 2024</div>
+  <h1>
+    MM
+    <em>Socials</em>
+  </h1>
+  <p class="hero-sub">Cape Town's most relaxed cannabis social club. Premium products. Good vibes. Always.</p>
+  <div class="hero-cta">
+    <a href="#menu" class="btn btn-primary">See Our Menu</a>
+    <a href="#chill" class="btn btn-ghost">Chill Lounge ↓</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="arrow"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────── -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">More Than<br><em>a dispensary</em></h2>
+      <div class="divider"></div>
+      <p>MM Socials isn't just a place to grab your green — it's a <strong>community space</strong> built on good energy, quality cannabis, and zero judgment. We're tucked in Dieman Road, Grassy Park, and we've made it our mission to bring the best bud in Cape Town right to your neighbourhood.</p>
+      <p>From premium <strong>indoor flower</strong> and sticky concentrates to sweet <strong>gummies</strong> and curated glassware, everything we stock is hand-selected. We believe in quality over quantity — always.</p>
+      <a href="#menu" class="btn btn-primary" style="margin-top:1rem; display:inline-block;">Browse the Menu</a>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="num">50+</div>
+        <div class="lbl">Strains In Stock</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">🔥</div>
+        <div class="lbl">Fire Quality Only</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">7</div>
+        <div class="lbl">Days a Week</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">💚</div>
+        <div class="lbl">Community First</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENU ──────────────────────────────────────── -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <p class="section-label">What We Got</p>
+    <h2 class="section-title">The Menu<br><em>always fresh</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="menu-grid">
+
+    <!-- Indoor Bud -->
+    <div class="menu-card">
+      <div class="menu-card-img bg-bud">
+        <div class="emoji-bg">🌿</div>
+        <span class="tag">Top Shelf</span>
+      </div>
+      <div class="menu-card-body">
+        <h3>Indoor Bud</h3>
+        <p>Hand-trimmed, slow-cured indoor flower. Multiple strains from gelato to OG to local landraces — rotating stock.</p>
+        <div class="price-row">
+          <div class="price">From R80 <span>/ gram</span></div>
+          <div class="badge-fire">🔥</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAB / Concentrate -->
+    <div class="menu-card">
+      <div class="menu-card-img bg-dab">
+        <div class="emoji-bg">💎</div>
+        <span class="tag">Concentrates</span>
+      </div>
+      <div class="menu-card-body">
+        <h3>DAB & Wax</h3>
+        <p>Shatter, live resin, wax and budder. High-potency extracts for the experienced enthusiast.</p>
+        <div class="price-row">
+          <div class="price">From R120 <span>/ g</span></div>
+          <div class="badge-fire">💎</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gummies -->
+    <div class="menu-card">
+      <div class="menu-card-img bg-gummy">
+        <div class="emoji-bg">🍬</div>
+        <span class="tag">Edibles</span>
+      </div>
+      <div class="menu-card-body">
+        <h3>Gummies</h3>
+        <p>Infused gummy bears, worms & rings. Start low, go slow — these hit different. Various strengths available.</p>
+        <div class="price-row">
+          <div class="price">From R50 <span>/ pack</span></div>
+          <div class="badge-fire">😋</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pre-rolls -->
+    <div class="menu-card">
+      <div class="menu-card-img bg-pre">
+        <div class="emoji-bg">🚬</div>
+        <span class="tag">Ready to Go</span>
+      </div>
+      <div class="menu-card-body">
+        <h3>Pre-Rolls</h3>
+        <p>Perfectly rolled joints packed with premium indoor flower. Singles and multi-packs available in-store.</p>
+        <div class="price-row">
+          <div class="price">From R40 <span>/ each</span></div>
+          <div class="badge-fire">✌️</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hash -->
+    <div class="menu-card">
+      <div class="menu-card-img bg-hash">
+        <div class="emoji-bg">🟫</div>
+        <span class="tag">Traditional</span>
+      </div>
+      <div class="menu-card-body">
+        <h3>Hash</h3>
+        <p>Old school pressed hash — classic Cape Malay style and imported varieties. Smooth and aromatic.</p>
+        <div class="price-row">
+          <div class="price">From R60 <span>/ g</span></div>
+          <div class="badge-fire">🌍</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Glassware preview in menu -->
+    <div class="menu-card">
+      <div class="menu-card-img bg-glass">
+        <div class="emoji-bg">💨</div>
+        <span class="tag">Accessories</span>
+      </div>
+      <div class="menu-card-body">
+        <h3>Glassware</h3>
+        <p>Pipes, bongs, rigs and rolling trays. Functional art you'll actually use. New pieces coming in regularly.</p>
+        <div class="price-row">
+          <div class="price">From R150</div>
+          <div class="badge-fire">🪄</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p style="text-align:center; color:var(--smoke); font-size:0.78rem; letter-spacing:1px; margin-top:2.5rem; max-width:500px; margin-inline:auto;">
+    ⚠ Stock rotates regularly. Visit us in-store or DM us on social media for today's availability.
+  </p>
+</section>
+
+<!-- ── CHILL LOUNGE ──────────────────────────────── -->
+<section class="chill" id="chill">
+  <div class="chill-inner">
+    <div class="chill-visual">
+      <div class="bong-display">🧪</div>
+    </div>
+    <div>
+      <p class="section-label">The Vibe</p>
+      <h2 class="section-title">Chill<br><em>lounge section</em></h2>
+      <div class="divider"></div>
+      <div class="chill-features">
+        <div class="chill-feature">
+          <div class="icon">🎵</div>
+          <div>
+            <h4>Good Music Always</h4>
+            <p>Curated playlists keeping the energy right — from hip hop to afrobeats, always on point.</p>
+          </div>
+        </div>
+        <div class="chill-feature">
+          <div class="icon">🛋️</div>
+          <div>
+            <h4>Comfortable Seating</h4>
+            <p>Kick back, relax and take your time. No rush energy here. Just good vibes and good people.</p>
+          </div>
+        </div>
+        <div class="chill-feature">
+          <div class="icon">💨</div>
+          <div>
+            <h4>Bong Station</h4>
+            <p>Communal bong area with quality glass on rotation. Pull up, take a hit, make a friend.</p>
+          </div>
+        </div>
+        <div class="chill-feature">
+          <div class="icon">🤝</div>
+          <div>
+            <h4>Community Atmosphere</h4>
+            <p>A safe, welcoming space for all. We're building something real in Grassy Park — one session at a time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GLASSWARE ─────────────────────────────────── -->
+<section class="glass-section" id="glassware">
+  <p class="section-label">Smoke in Style</p>
+  <h2 class="section-title">Glassware<br><em>& accessories</em></h2>
+  <div class="divider" style="margin-inline:auto;"></div>
+  <div class="glass-row">
+    <div class="glass-item">
+      <div class="icon">🧪</div>
+      <h4>Bongs</h4>
+    </div>
+    <div class="glass-item">
+      <div class="icon">🪈</div>
+      <h4>Pipes</h4>
+    </div>
+    <div class="glass-item">
+      <div class="icon">🔬</div>
+      <h4>Dab Rigs</h4>
+    </div>
+    <div class="glass-item">
+      <div class="icon">📦</div>
+      <h4>Rolling Trays</h4>
+    </div>
+    <div class="glass-item">
+      <div class="icon">⚗️</div>
+      <h4>One-Hitters</h4>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOCATION ───────────────────────────────────── -->
+<section class="location" id="location">
+  <div class="location-inner">
+    <div>
+      <p class="section-label">Come Through</p>
+      <h2 class="section-title">Find<br><em>the spot</em></h2>
+      <div class="divider"></div>
+      <ul class="info-list">
+        <li>
+          <span class="ico">📍</span>
+          <span>Dieman Road, Grassy Park, Cape Town, South Africa</span>
+        </li>
+        <li>
+          <span class="ico">📱</span>
+          <span>DM us on Instagram for fastest response</span>
+        </li>
+        <li>
+          <span class="ico">🌐</span>
+          <span>Find us on Facebook: <strong>MM Socials</strong></span>
+        </li>
+        <li>
+          <span class="ico">⚠️</span>
+          <span style="color:var(--smoke);">Members only. 18+ ID required on first visit.</span>
+        </li>
+      </ul>
+      <div class="hours-grid" style="margin-top:2rem;">
+        <span class="day">Mon – Fri</span><span class="time">10:00 – 21:00</span>
+        <span class="day">Saturday</span><span class="time">09:00 – 22:00</span>
+        <span class="day">Sunday</span><span class="time">10:00 – 20:00</span>
+      </div>
+    </div>
+    <div class="location-card">
+      <a href="https://maps.google.com/?q=Dieman+Road+Grassy+Park+Cape+Town" target="_blank" rel="noopener">
+        <div class="map-placeholder">
+          📍
+          <span>Tap to open in Google Maps</span>
+        </div>
+      </a>
+      <p style="color:var(--smoke); font-size:0.82rem; line-height:1.6;">
+        We're on <strong style="color:var(--cream);">Dieman Road</strong> in Grassy Park. Look for the green. Ask around — the neighbourhood knows us. 🌿
+      </p>
+      <a href="https://maps.google.com/?q=Dieman+Road+Grassy+Park+Cape+Town" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-block; margin-top:1.5rem; font-size:0.75rem;">
+        Get Directions →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="foot-logo">MM SOCIALS</div>
+  <p>Dieman Road, Grassy Park · Cape Town · South Africa</p>
+  <div class="social-row">
+    <a href="#" aria-label="Instagram">📸</a>
+    <a href="#" aria-label="Facebook">👤</a>
+    <a href="#" aria-label="WhatsApp">💬</a>
+  </div>
+  <p style="font-size:0.78rem; color:rgba(160,168,154,0.6); max-width:420px; margin-inline:auto;">
+    Cannabis use is for adults 18+. Please consume responsibly and in accordance with South African law. Don't drive under the influence.
+  </p>
+  <p class="legal">© 2024 MM Socials · All rights reserved · Grassy Park, Cape Town</p>
+</footer>
+
+<script>
+  // Age gate
+  function enterSite() {
+    document.getElementById('age-gate').style.display = 'none';
+    document.body.style.overflow = 'auto';
+  }
+  document.body.style.overflow = 'hidden';
+
+  // Mobile menu
+  function openMenu()  { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.menu-card, .stat-card, .chill-feature, .glass-item').forEach(el => {
+    el.style.opacity    = '0';
+    el.style.transform  = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
